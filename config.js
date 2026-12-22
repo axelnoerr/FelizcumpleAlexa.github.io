@@ -18,7 +18,6 @@ const CONFIG = {
   wish: "¡Que se cumpla tu deseo!",
   ending: "",
   // Coloca tus audios en assets/audio y descomenta / modifica los ejemplos.
-  playlist: [
    playlist: [
     {
         title: "The Afternoon's Hat",
@@ -121,7 +120,6 @@ const CONFIG = {
         src: "assets/audio/Willie Colon - Oh Qué Será.mp3"
     }
 ],
-  ],
   photos: [
     // { src: "assets/images/foto1.jpg", alt: "Un recuerdo especial" }
   ]
