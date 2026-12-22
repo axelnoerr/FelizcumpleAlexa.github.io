@@ -12,8 +12,8 @@ const CONFIG = {
   },
   letter: {
     title: "Para ti",
-    message: "Escribe aquí tu carta.\n\nAgrega otro párrafo si lo deseas.",
-    signature: "Tu firma"
+    message: "Pues que puedo decir.\n\n Eres super especial para mi, te convertiste en lo mejor de mi año\n\n Hablar contigo siempre sera una risa segura\n\n Estoy y estare siempre orgulloso de ti y siempre esperare que cada sueño que tengas en mente, se cumpla.",
+    signature: "Att: Axel la mera vrg "
   },
   wish: "¡Que se cumpla tu deseo!",
   ending: "",
