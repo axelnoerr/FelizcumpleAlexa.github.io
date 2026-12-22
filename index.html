@@ -1,0 +1,497 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080c24">
+    <title>Una sorpresa de cumpleaños</title>
+    <link rel="stylesheet" href="cumple.css">
+    <script src="config.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            background: #080c24;
+            font-family: Georgia, serif;
+            color: white;
+        }
+
+        #landscape {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .content {
+            position: absolute;
+            top: 42%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 750px;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .subtitle {
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #c4b9ed;
+            margin-bottom: 24px;
+            animation: appear 2s both;
+        }
+
+        .welcome h1 {
+            font-size: clamp(42px, 8vw, 85px);
+            font-weight: normal;
+            color: #fff5fc;
+            text-shadow: 0 0 35px #a28cdb80;
+            animation: appear 2s 0.5s both;
+        }
+
+        .welcome h2 {
+            font-size: clamp(17px, 3vw, 25px);
+            font-weight: normal;
+            line-height: 1.6;
+            color: #ded9ef;
+            margin-top: 22px;
+            animation: appear 2s 1s both;
+        }
+
+        .welcome button {
+            margin-top: 35px;
+            padding: 16px 34px;
+            border: 1px solid #d9c5ff80;
+            border-radius: 50px;
+            background: #b9a2ed18;
+            backdrop-filter: blur(10px);
+            color: #fff;
+            font-size: 15px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 0 25px #a88cfb20;
+            transition: 0.4s;
+            animation: appear 2s 1.6s both;
+        }
+
+        .welcome button:hover {
+            background: #b9a2ed40;
+            box-shadow: 0 0 35px #b9a2ed60;
+            transform: translateY(-4px);
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 5%;
+            width: 100%;
+            text-align: center;
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: #c4b9ed90;
+            z-index: 2;
+            animation: appear 3s 2s both;
+        }
+
+        .transition {
+            position: fixed;
+            inset: 0;
+            background: #010113;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 10;
+            transition: opacity 1.2s ease;
+        }
+
+        .transition.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .content *, .footer {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="welcome" class="welcome">
+    <canvas id="landscape" aria-hidden="true"></canvas>
+
+    <main class="content">
+        <p class="subtitle" id="welcome-kicker">Hoy es un día especial</p>
+
+        <h1 id="welcome-title">¡Feliz cumpleaños!</h1>
+
+        <h2>
+            <span id="welcome-message">Tengo una sorpresa para ti.</span>
+        </h2>
+
+        <button id="start" onclick="openFlowers()">
+            Descubrir sorpresa ✧
+        </button>
+    </main>
+
+    <div class="footer">
+        <span id="welcome-footer">Pide un deseo si ves una estrella fugaz.</span>
+    </div>
+
+    </div>
+    <div class="transition" id="transition"></div>
+    <main id="experience" hidden>
+        <section class="garden">
+            <div class="garden-art" aria-hidden="true"><iframe id="flowers-frame" title="Jardín animado" tabindex="-1" loading="eager"></iframe></div>
+            <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+            <header class="garden-copy">
+                <p class="eyebrow">✧ &nbsp; Feliz cumpleaños &nbsp; ✧</p>
+                <h1 id="birthday-title" tabindex="-1"></h1>
+                <p id="birthday-message"></p>
+            </header>
+            <a class="next-link" href="#sorpresas">Hay más sorpresas <span>↓</span></a>
+        </section>
+        <section class="surprises" id="sorpresas">
+            <article class="surprise-card">
+                <h2>Una carta para ti</h2>
+                <div class="envelope" id="envelope" aria-hidden="true">
+                    <div class="envelope-paper"></div><div class="envelope-front"></div><div class="envelope-flap"></div><span class="seal">✧</span>
+                </div>
+                <button class="action" id="open-letter">Abrir carta</button>
+            </article>
+            <article class="surprise-card">
+                <h2>Pide un deseo</h2>
+                <div class="cake" id="cake" aria-hidden="true">
+                    <div class="candles"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+                    <div class="cake-top"></div><div class="cake-layer"></div><div class="cake-base"></div><div class="cake-plate"></div>
+                </div>
+                <button class="action" id="blow">Apagar velitas</button>
+                <p id="wish-message" role="status" hidden></p>
+                <button class="text-button" id="relight" hidden>Volver a encender</button>
+            </article>
+        </section>
+        <section id="gallery" class="gallery" hidden><h2>Recuerdos</h2><div id="gallery-grid"></div></section>
+        <footer class="end-note" id="end-note"></footer>
+    </main>
+    <dialog id="letter-dialog" aria-labelledby="letter-title">
+        <button class="close-letter" id="close-letter" aria-label="Cerrar carta">×</button>
+        <p class="letter-star">✧</p><h2 id="letter-title"></h2>
+        <p id="letter-message"></p><p id="letter-signature"></p>
+    </dialog>
+    <aside id="music-player" class="music-player" hidden aria-label="Reproductor de música">
+        <div class="record" id="record"><span>✧</span></div>
+        <div class="track"><small id="music-status">Está sonando</small><strong id="track-title"></strong><span id="track-artist"></span><input id="seek" type="range" min="0" max="100" value="0" aria-label="Progreso de la canción"></div>
+        <div class="music-controls"><button id="prev" aria-label="Canción anterior">⏮</button><button id="play" aria-label="Reproducir">▶</button><button id="next" aria-label="Canción siguiente">⏭</button></div>
+        <audio id="audio" preload="metadata"></audio>
+    </aside>
+    <div id="confetti" aria-hidden="true"></div>
+
+    <script>
+        const canvas = document.getElementById("landscape");
+        const ctx = canvas.getContext("2d");
+
+        let w, h;
+        let stars = [];
+        let grass = [];
+        let fireflies = [];
+        let meteors = [];
+        let nextMeteor = 2;
+
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        const random = (min, max) =>
+            Math.random() * (max - min) + min;
+
+        function resize() {
+            w = window.innerWidth;
+            h = window.innerHeight;
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
+
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            stars = [];
+            grass = [];
+            fireflies = [];
+            meteors = [];
+
+            // Estrellas del cielo
+            const starCount = Math.min(500, Math.floor(w * h / 2200));
+
+            for (let i = 0; i < starCount; i++) {
+                stars.push({
+                    x: random(0, w),
+                    y: random(0, h * 0.82),
+                    radius: random(0.3, 1.6),
+                    phase: random(0, Math.PI * 2),
+                    speed: random(0.4, 1.8)
+                });
+            }
+
+            // Césped
+            const grassCount = Math.min(750, Math.floor(w / 2));
+
+            for (let i = 0; i < grassCount; i++) {
+                grass.push({
+                    x: random(-20, w + 20),
+                    y: random(h * 0.87, h + 15),
+                    length: random(15, h * 0.14),
+                    bend: random(-15, 15),
+                    width: random(0.8, 2.2),
+                    phase: random(0, Math.PI * 2),
+                    color: Math.random() > 0.5
+                        ? "#102b29"
+                        : "#081c20"
+                });
+            }
+
+            // Luciérnagas
+            for (let i = 0; i < 30; i++) {
+                fireflies.push({
+                    x: random(0, w),
+                    y: random(h * 0.68, h * 0.96),
+                    phase: random(0, Math.PI * 2),
+                    radius: random(0.7, 2)
+                });
+            }
+        }
+
+        function drawSky() {
+            const sky = ctx.createLinearGradient(0, 0, 0, h);
+
+            sky.addColorStop(0, "#050817");
+            sky.addColorStop(0.35, "#111b3c");
+            sky.addColorStop(0.65, "#39365b");
+            sky.addColorStop(0.82, "#756078");
+            sky.addColorStop(1, "#152d35");
+
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, w, h);
+
+            // Resplandor violeta en el horizonte
+            const glow = ctx.createRadialGradient(
+                w * 0.5, h * 0.75, 0,
+                w * 0.5, h * 0.75, Math.max(w, h) * 0.65
+            );
+
+            glow.addColorStop(0, "#c38bc52b");
+            glow.addColorStop(1, "#c38bc500");
+
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, w, h);
+        }
+
+        function drawStars(t) {
+            stars.forEach(star => {
+                const opacity =
+                    0.5 + Math.sin(t * star.speed + star.phase) * 0.35;
+
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(230,235,255,${opacity})`;
+                ctx.fill();
+            });
+        }
+
+        function drawMoon() {
+            const x = w * 0.78;
+            const y = h * 0.17;
+            const r = Math.min(w, h) * 0.043;
+
+            const glow = ctx.createRadialGradient(
+                x, y, r * 0.3,
+                x, y, r * 4
+            );
+
+            glow.addColorStop(0, "#fff3d52b");
+            glow.addColorStop(1, "#fff3d500");
+
+            ctx.fillStyle = glow;
+            ctx.fillRect(x - r * 4, y - r * 4, r * 8, r * 8);
+
+            ctx.save();
+            ctx.shadowBlur = 25;
+            ctx.shadowColor = "#f9e7c8";
+
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, Math.PI * 2);
+            ctx.fillStyle = "#fff1d7";
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        function drawHills(base, amplitude, color, phase) {
+            ctx.beginPath();
+            ctx.moveTo(0, h);
+
+            for (let x = 0; x <= w + 5; x += 5) {
+                const y = h * base
+                    + Math.sin(x / w * 7 + phase) * amplitude
+                    + Math.sin(x / w * 16 + phase) * amplitude * 0.25;
+
+                ctx.lineTo(x, y);
+            }
+
+            ctx.lineTo(w, h);
+            ctx.closePath();
+            ctx.fillStyle = color;
+            ctx.fill();
+        }
+
+        function drawGrass(t) {
+            grass.forEach(blade => {
+                const wind =
+                    Math.sin(t * 1.3 + blade.x * 0.012 + blade.phase) * 9;
+
+                ctx.beginPath();
+                ctx.moveTo(blade.x, blade.y);
+
+                ctx.quadraticCurveTo(
+                    blade.x + blade.bend * 0.3,
+                    blade.y - blade.length * 0.6,
+                    blade.x + blade.bend + wind,
+                    blade.y - blade.length
+                );
+
+                ctx.strokeStyle = blade.color;
+                ctx.lineWidth = blade.width;
+                ctx.lineCap = "round";
+                ctx.stroke();
+            });
+        }
+
+        function drawFireflies(t) {
+            fireflies.forEach(f => {
+                const x = f.x + Math.sin(t * 0.6 + f.phase) * 22;
+                const y = f.y + Math.cos(t * 0.8 + f.phase) * 15;
+                const alpha = (Math.sin(t * 1.8 + f.phase) + 1) / 2;
+
+                ctx.save();
+                ctx.shadowBlur = 14;
+                ctx.shadowColor = "#eaff9a";
+
+                ctx.beginPath();
+                ctx.arc(x, y, f.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(231,255,160,${alpha})`;
+                ctx.fill();
+
+                ctx.restore();
+            });
+        }
+
+        function createMeteor(t) {
+            meteors.push({
+                x: random(w * 0.3, w * 0.95),
+                y: random(0, h * 0.28),
+                speed: random(280, 500),
+                length: random(65, 130),
+                start: t,
+                life: random(0.8, 1.4)
+            });
+        }
+
+        function drawMeteors(t) {
+            if (t >= nextMeteor) {
+                createMeteor(t);
+
+                // Aparecen cada 4 a 10 segundos
+                nextMeteor = t + random(4, 10);
+            }
+
+            meteors = meteors.filter(m => t - m.start < m.life);
+
+            meteors.forEach(m => {
+                const age = t - m.start;
+                const x = m.x - age * m.speed;
+                const y = m.y + age * m.speed * 0.48;
+                const alpha = Math.sin(age / m.life * Math.PI);
+
+                const tailX = x + m.length;
+                const tailY = y - m.length * 0.48;
+
+                const trail = ctx.createLinearGradient(
+                    x, y, tailX, tailY
+                );
+
+                trail.addColorStop(0, `rgba(255,255,255,${alpha})`);
+                trail.addColorStop(0.3, `rgba(180,190,255,${alpha * 0.6})`);
+                trail.addColorStop(1, "rgba(180,190,255,0)");
+
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                ctx.lineTo(tailX, tailY);
+                ctx.strokeStyle = trail;
+                ctx.lineWidth = 1.8;
+                ctx.stroke();
+            });
+        }
+
+        function animate(time) {
+            const t = reducedMotion ? 0 : time / 1000;
+
+            drawSky();
+            drawStars(t);
+            drawMoon();
+
+            if (!reducedMotion) {
+                drawMeteors(t);
+            }
+
+            // Montañas y colinas en diferentes planos
+            drawHills(0.74, h * 0.035, "#242b47", 1);
+            drawHills(0.81, h * 0.04, "#182b39", 3);
+            drawHills(0.90, h * 0.035, "#0c2228", 5);
+
+            drawGrass(t);
+            drawFireflies(t);
+
+            if (!reducedMotion && !document.getElementById("welcome").hidden) {
+                requestAnimationFrame(animate);
+            }
+        }
+
+        window.addEventListener("resize", () => {
+            resize();
+
+            if (reducedMotion) {
+                animate(0);
+            }
+        });
+
+        resize();
+        requestAnimationFrame(animate);
+    </script>
+    <script src="cumple.js"></script>
+</body>
+</html>
