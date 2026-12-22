@@ -19,10 +19,109 @@ const CONFIG = {
   ending: "",
   // Coloca tus audios en assets/audio y descomenta / modifica los ejemplos.
   playlist: [
-    // { title: "Nombre de la canción", artist: "Artista", src: "assets/audio/cancion1.mp3" },
-    // { title: "Otra canción", artist: "Artista", src: "assets/audio/cancion2.mp3" }
+   playlist: [
+    {
+        title: "The Afternoon's Hat",
+        artist: "Arctic Monkeys",
+        src: "assets/audio/Arctic Monkeys - The Afternoon's Hat.mp3"
+    },
+    {
+        title: "Why'd You Only Call Me When You're High",
+        artist: "Arctic Monkeys",
+        src: "assets/audio/Arctic Monkeys - Why'd You Only Call Me When You're High.mp3"
+    },
+    {
+        title: "An Eater",
+        artist: "Matt Martians",
+        src: "assets/audio/Matt Martians - An Eater.mp3"
+    },
+    {
+        title: "Your Girl",
+        artist: "Lana Del Rey",
+        src: "assets/audio/Lana Del Rey - Your Girl.mp3"
+    },
+    {
+        title: "Trash Magic",
+        artist: "Lana Del Rey",
+        src: "assets/audio/Lana Del Rey - Trash Magic.mp3"
+    },
+    {
+        title: "Glory Box",
+        artist: "Portishead",
+        src: "assets/audio/Portishead - Glory Box.mp3"
+    },
+    {
+        title: "Real Man",
+        artist: "beabadoobee",
+        src: "assets/audio/beabadoobee - Real Man.mp3"
+    },
+    {
+        title: "Dracula",
+        artist: "Tame Impala",
+        src: "assets/audio/Tame Impala - Dracula.mp3"
+    },
+    {
+        title: "Angel",
+        artist: "Massive Attack",
+        src: "assets/audio/Massive Attack - Angel.mp3"
+    },
+    {
+        title: "Human Nature",
+        artist: "Michael Jackson",
+        src: "assets/audio/Michael Jackson - Human Nature.mp3"
+    },
+    {
+        title: "He's My Man",
+        artist: "Luvcat",
+        src: "assets/audio/Luvcat - He's My Man.mp3"
+    },
+    {
+        title: "The Red Means I Love You",
+        artist: "Madds Buckley",
+        src: "assets/audio/Madds Buckley - The Red Means I Love You.mp3"
+    },
+    {
+        title: "Rock Lobster",
+        artist: "The B-52's",
+        src: "assets/audio/The B-52's - Rock Lobster.mp3"
+    },
+    {
+        title: "Join Me In Death",
+        artist: "HIM",
+        src: "assets/audio/HIM - Join Me In Death.mp3"
+    },
+    {
+        title: "My Moon My Man",
+        artist: "FINNEAS",
+        src: "assets/audio/FINNEAS - My Moon My Man.mp3"
+    },
+    {
+        title: "Love Crime",
+        artist: "Siouxsie",
+        src: "assets/audio/Love Crime - Siouxsie.mp3"
+    },
+    {
+        title: "Driving with my darling",
+        artist: "And One",
+        src: "assets/audio/Driving with my darling — And One.mp3"
+    },
+    {
+        title: "Obsessica",
+        artist: "Malcolm Todd",
+        src: "assets/audio/Malcolm Todd - Obsessica.mp3"
+    },
+    {
+        title: "Entre Caníbales",
+        artist: "Soda Stereo",
+        src: "assets/audio/Soda Stereo - Entre Caníbales.mp3"
+    },
+     {
+        title: "Oh Que Sera",
+        artist: "Willie Colon",
+        src: "assets/audio/Willie Colon - Oh Qué Será.mp3"
+    }
+],
   ],
-  // Opcional: agrega fotos y aparecerá automáticamente una galería.
   photos: [
     // { src: "assets/images/foto1.jpg", alt: "Un recuerdo especial" }
   ]
