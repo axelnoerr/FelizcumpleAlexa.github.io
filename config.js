@@ -8,7 +8,7 @@ const CONFIG = {
   },
   garden: {
     title: "¡Feliz cumpleaños!",
-    message: "Escribe aquí tu felicitación."
+    message: "Que tengas un bonito dia <3."
   },
   letter: {
     title: "Para ti",
