@@ -12,7 +12,7 @@ const CONFIG = {
   },
   letter: {
     title: "Para ti",
-    message: "Pues que puedo decir.\n\n Eres super especial para mi, te convertiste en lo mejor de mi año\n\n Hablar contigo siempre sera una risa segura\n\n Estoy y estare siempre orgulloso de ti y siempre esperare que cada sueño que tengas en mente, se cumpla.",
+    message: "Pues que puedo decir.\n\n Eres super especial para mi, te convertiste en lo mejor de mi año\n\n Hablar contigo siempre sera una risa segura\n\n Estoy y estare siempre orgulloso de ti y siempre esperare que cada sueño que tengas en mente, se cumpla\n\n Gracias por llegar a mi vida, se que eres una increible persona, tqm\n\n Posdata: Que lindo tu cabello, cuidalo o te quedaras pelona.",
     signature: "Att: Axel la mera vrg "
   },
   wish: "¡Que se cumpla tu deseo!",
