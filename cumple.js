@@ -54,7 +54,6 @@ function openFlowers() {
   if (started) return;
   started = true;
   $("start").disabled = true;
-  // Se reproduce dentro del gesto de clic para cumplir las políticas del navegador.
   if (tunes.length) playSong();
   $("transition").classList.add("active");
   setTimeout(() => {
